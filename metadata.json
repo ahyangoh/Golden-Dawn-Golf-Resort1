@@ -1,0 +1,6 @@
+{
+  "name": "Golden Dawn Golf Resort — Private Stay & Play Concierge",
+  "description": "Promotional sales and bespoke Stay & Play booking inquiry concierge for Golden Dawn Golf Resort (暁ヶ丘ゴルフリゾート) in Kasumigaura, Ibaraki, Japan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
