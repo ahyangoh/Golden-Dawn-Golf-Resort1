@@ -32,7 +32,7 @@ If you want to run the website from the source folder on your own computer, plea
 Copy and paste the first command below, press **Enter**, and wait about 30 seconds until it finishes:
 
 ```bash
-npm install --legacy-peer-deps
+npm install
 ```
 
 Next, copy and paste this command and press **Enter**:
