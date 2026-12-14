@@ -6,6 +6,7 @@ import {
   COUNTRY_OPTIONS,
   diffDaysBetweenIso,
   formatReadableDate,
+  formatShortDate,
   TEE_TIME_OPTIONS,
   toIsoDate,
 } from '../data/resortData';
@@ -352,7 +353,7 @@ export const TripConfiguratorForm: React.FC<TripConfiguratorFormProps> = ({
                 id="step-01-heading"
                 className="font-serif text-2xl sm:text-[26px] font-semibold text-[#12261C]"
               >
-                01. Stay &amp; Tee-Time Parameters
+                01. Stay &amp; Tee-Time Preferences
               </h2>
               <p className="text-sm text-[#546059] mt-1">
                 Configure your group size, resort dates, and preferred morning tee times. Your scorecard updates live on the right.
@@ -553,9 +554,25 @@ export const TripConfiguratorForm: React.FC<TripConfiguratorFormProps> = ({
                       : 'text-[#546059] hover:text-[#12261C]'
                   }`}
                 >
-                  Include Arrival Day Tee-Off
+                  Start Golf on Arrival Day
                 </button>
               </div>
+
+              {startOnArrivalDay && (
+                <div className="bg-[#FDF9F0] border border-[#E6D3A8] rounded-md px-3.5 py-2.5 text-xs text-[#4A3B1B] leading-relaxed mb-3">
+                  Your{' '}
+                  <strong className="font-semibold text-[#2E220B] tabular-nums">
+                    {form.nights}-night
+                  </strong>{' '}
+                  package still includes{' '}
+                  <strong className="font-semibold text-[#2E220B] tabular-nums">
+                    {form.nights} {form.nights === 1 ? 'round' : 'rounds'} per guest
+                  </strong>{' '}
+                  ({totalRounds} {totalRounds === 1 ? 'round' : 'rounds'} total), shifted forward to begin on your arrival afternoon. Check-out day (
+                  <span className="font-mono tabular-nums">{formatShortDate(form.checkOutDate)}</span>
+                  ) includes clubhouse breakfast and shuttle transfer to JR Ishioka Station only—no golf is scheduled on departure day.
+                </div>
+              )}
 
               <div className="space-y-2.5">
                 {form.golfDays.map((day) => (
@@ -604,6 +621,29 @@ export const TripConfiguratorForm: React.FC<TripConfiguratorFormProps> = ({
                     </div>
                   </div>
                 ))}
+
+                {startOnArrivalDay && (
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-[#FDF9F0]/60 border border-dashed border-[#D4CFC2] rounded-md p-3">
+                    <div className="sm:col-span-3">
+                      <span className="text-xs font-semibold text-[#142E22]">
+                        Check-Out Day
+                      </span>
+                      <span className="block text-[11px] text-[#5E6962]">
+                        Departure morning
+                      </span>
+                    </div>
+                    <div className="sm:col-span-4">
+                      <span className="inline-flex items-center h-9 px-2.5 text-xs font-mono text-[#434F48] tabular-nums">
+                        {form.checkOutDate}
+                      </span>
+                    </div>
+                    <div className="sm:col-span-5">
+                      <p className="text-xs font-medium text-[#4A3B1B]">
+                        Clubhouse Breakfast &amp; Ishioka Station Shuttle (No Golf)
+                      </p>
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="mt-3">
@@ -693,7 +733,7 @@ export const TripConfiguratorForm: React.FC<TripConfiguratorFormProps> = ({
                   02. Rental Club Set-Up
                 </h2>
                 <p className="text-sm text-[#546059] mt-1">
-                  Forward your personal bag ahead via Yamato Takkyubin or reserve bespoke rental sets staged at our bag drop—so you can travel hands-free on the JR Joban Line Limited Express.
+                  Forward your personal bag ahead via Yamato Takkyubin or reserve bespoke rental sets staged at our bag drop—so you can travel hands-free on the JR Joban Line.
                 </p>
               </div>
 
@@ -895,7 +935,7 @@ export const TripConfiguratorForm: React.FC<TripConfiguratorFormProps> = ({
                 03. Lead Traveller Details &amp; Special Requests
               </h2>
               <p className="text-sm text-[#546059] mt-1">
-                Submit your preferences directly to our Nishiyama Tourism concierge desk. Our team verifies tee times and suites within 24 business hours.
+                Submit your preferences directly to our Nishiyama Tourism concierge desk. Our team verifies tee times and suites within 24 hours.
               </p>
             </div>
 
@@ -1035,7 +1075,7 @@ export const TripConfiguratorForm: React.FC<TripConfiguratorFormProps> = ({
                 rows={4}
                 value={form.specialRequests}
                 onChange={(e) => onChange((p) => ({ ...p, specialRequests: e.target.value }))}
-                placeholder="Share dietary requirements for Kaiseki dinners, preferred tee times, Fairway-View Twin Suite requests, or JR Joban Line Limited Express arrival times at Ishioka Station..."
+                placeholder="Share dietary requirements for Chef’s Seasonal Dinners, preferred tee times, Fairway-View Twin Suite requests, or JR Joban Line arrival times at Ishioka Station..."
                 className="w-full p-3 text-sm bg-white border border-[#D4CFC2] rounded-md text-[#12261C] placeholder:text-[#969F99] focus:outline-none focus:border-[#142E22]"
               />
             </div>
@@ -1061,7 +1101,7 @@ export const TripConfiguratorForm: React.FC<TripConfiguratorFormProps> = ({
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <p className="text-xs text-[#5E6962]">
-                  No charge now. Concierge confirms within 24 business hours.
+                  No charge now. Concierge confirms within 24 hours.
                 </p>
                 <button
                   type="submit"

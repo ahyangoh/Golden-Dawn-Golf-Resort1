@@ -20,7 +20,7 @@ export const CustomItineraryModal: React.FC<CustomItineraryModalProps> = ({
 
   const buildPlainTextSummary = () => {
     const lines = [
-      `GOLDEN DAWN GOLF RESORT (${RESORT_INFO.japaneseName})`,
+      `GOLDEN DAWN GOLF RESORT · ${RESORT_INFO.romajiName} (${RESORT_INFO.japaneseName})`,
       `CUSTOM ITINERARY SUMMARY — PENDING CONCIERGE CONFIRMATION`,
       `Reference Code: ${submission.refId}`,
       `Operator: ${RESORT_INFO.operator}`,
@@ -38,7 +38,7 @@ export const CustomItineraryModal: React.FC<CustomItineraryModalProps> = ({
       )} (${submission.nights} Night(s))`,
       `Transfers (Once Per Stay): Arrival Pick-up & Final Drop-off at ${RESORT_INFO.station}`,
       `Nightly Stay & Play Entitlements (${nightlyUnitCount} Guest-Night(s)):`,
-      `  - ${nightlyUnitCount} Evening Kaiseki Dinner(s), ${nightlyUnitCount} Fairway-View Suite Night(s), ${nightlyUnitCount} Morning Breakfast(s), ${nightlyUnitCount}x 18-Hole Championship Round(s) with GPS Golf Cart, ${nightlyUnitCount} Clubhouse Lunch(es)`,
+      `  - ${nightlyUnitCount} Chef's Seasonal Dinner(s), ${nightlyUnitCount} Fairway-View Twin Suite Night(s), ${nightlyUnitCount} Clubhouse Breakfast(s), ${nightlyUnitCount}x 18-Hole Championship Round(s) with GPS Golf Cart, ${nightlyUnitCount} Clubhouse Lunch(es)`,
       `Golf Tee-Off Schedule: ${submission.golfDatesSummary}`,
       submission.golfScheduleNotes ? `Golf Notes: ${submission.golfScheduleNotes}` : '',
       `Rental Club Set-Up: ${submission.rentalBreakdownSummary}`,
@@ -47,7 +47,7 @@ export const CustomItineraryModal: React.FC<CustomItineraryModalProps> = ({
       `Estimated Package Total: ${formatUsd(submission.quotedUsd)} (${formatJpy(
         submission.quotedJpy
       )})`,
-      `Note: Our concierge specialists will confirm tee times and suite allocation within 24 business hours.`,
+      `Note: Our concierge specialists will confirm tee times and suite allocation within 24 hours.`,
     ].filter(Boolean);
     return lines.join('\n');
   };
@@ -84,6 +84,9 @@ export const CustomItineraryModal: React.FC<CustomItineraryModalProps> = ({
             <h2 id="itinerary-summary-title" className="font-serif text-2xl font-semibold mt-0.5">
               {RESORT_INFO.name}
             </h2>
+            <p className="text-[10px] tracking-[0.16em] text-[#D4AD63] uppercase font-medium mt-0.5">
+              {RESORT_INFO.romajiName} · {RESORT_INFO.japaneseName}
+            </p>
             <p className="text-xs text-white/75 mt-1">
               {RESORT_INFO.operator} · {RESORT_INFO.address}
             </p>
@@ -120,9 +123,9 @@ export const CustomItineraryModal: React.FC<CustomItineraryModalProps> = ({
               <strong className="font-semibold text-[#12261C]">
                 Pending Concierge Confirmation:
               </strong>{' '}
-              Your custom itinerary request has been dispatched to our golf concierge team. A specialist will verify tee-time availability and Fairway-View Suite allocation and reply to{' '}
+              Your custom itinerary request has been dispatched to our golf concierge team. A specialist will verify tee-time availability and Fairway-View Twin Suite allocation and reply to{' '}
               <span className="font-mono text-[#12261C]">{submission.email}</span> within{' '}
-              <strong className="font-semibold text-[#12261C]">24 business hours</strong>.
+              <strong className="font-semibold text-[#12261C]">24 hours</strong>.
             </p>
           ) : (
             <p className="text-xs text-[#4A3B1B] leading-relaxed">
@@ -131,7 +134,7 @@ export const CustomItineraryModal: React.FC<CustomItineraryModalProps> = ({
               </strong>{' '}
               Direct email delivery to the concierge inbox is currently inactive in preview mode. Please use{' '}
               <strong className="font-semibold">Copy Itinerary</strong> or{' '}
-              <strong className="font-semibold">Print Summary</strong> below to save your itinerary, and allow 24 business hours once live concierge dispatch is enabled.
+              <strong className="font-semibold">Print Summary</strong> below to save your itinerary, and allow 24 hours once live concierge dispatch is enabled.
             </p>
           )}
         </div>
@@ -181,7 +184,7 @@ export const CustomItineraryModal: React.FC<CustomItineraryModalProps> = ({
               </div>
               <div className="flex justify-between gap-4">
                 <span className="text-[#434F48]">
-                  Nightly Entitlements (Kaiseki Dinner, Fairway-View Suite, Breakfast, 18-Hole Round with GPS Golf Cart &amp; Clubhouse Lunch)
+                  Nightly Entitlements (Chef’s Seasonal Dinner, Fairway-View Twin Suite, Clubhouse Breakfast, 18-Hole Round with GPS Golf Cart &amp; Clubhouse Lunch)
                 </span>
                 <span className="font-mono font-medium text-[#12261C] shrink-0 tabular-nums">
                   {nightlyUnitCount} Guest-{nightlyUnitCount === 1 ? 'Night' : 'Nights'}

@@ -107,113 +107,99 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({ onConfigureClick }) 
 
   return (
     <section id="resort" className="border-b border-[#E3DFD3] bg-[#F7F6F2]">
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 py-8 lg:py-12">
-        {/* Top Editorial Proposition + Access Metadata */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-8 border-b border-[#E3DFD3]">
-          <div className="lg:col-span-8">
-            <h1
-              className="font-serif font-semibold text-[#12261C] tracking-[-0.015em] leading-[1.06] text-balance"
-              style={{ fontSize: 'clamp(2.25rem, 4vw, 3.65rem)' }}
-            >
-              Experience the Golden Glow of Sunrise Across Rolling Fairways
-            </h1>
-          </div>
+      {/* Full-Bleed Immersive Hero Showcase */}
+      <div className="relative w-full h-[76vh] min-h-[560px] max-h-[820px] bg-[#142E22] overflow-hidden">
+        <ResortImage
+          src={heroPrimary.src}
+          fallbackSrc={heroPrimary.fallbackSrc}
+          alt={heroPrimary.title}
+          title={heroPrimary.title}
+          className="w-full h-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0D1E16]/95 via-[#0D1E16]/45 to-black/25" />
 
-          <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-end gap-4">
-            <p className="text-[15px] leading-relaxed text-[#434F48]">
-              An unforgettable golf retreat for discerning international travellers in the tranquil countryside of Ibaraki. Championship 18-hole golf, fairway-view suites, seasonal Japanese dining, and complimentary shuttle transfers from JR Ishioka Station via the JR Joban Line—starting from{' '}
-              <span className="font-semibold text-[#12261C] tabular-nums">
+        <div className="absolute inset-0 max-w-[1360px] mx-auto px-5 sm:px-8 pt-12 pb-9 sm:pb-14 flex flex-col justify-end">
+          <div className="max-w-3xl">
+            <p className="text-xs font-medium text-[#E4C27D] tracking-wide mb-2">
+              Kasumigaura, Ibaraki · 18-Hole Championship Course
+            </p>
+            <h1
+              className="font-serif font-semibold text-white tracking-[-0.015em] leading-[1.06] text-balance"
+              style={{ fontSize: 'clamp(1.95rem, 4vw, 3.65rem)' }}
+            >
+              Morning Tee Times Overlooking Kasumigaura’s Fairways
+            </h1>
+            <p className="text-sm sm:text-[15px] leading-relaxed text-white/90 mt-3 max-w-2xl">
+              An all-inclusive 18-hole Stay &amp; Play retreat in Kasumigaura, Ibaraki—80 minutes north of Ueno via direct JR Joban Line rail. Includes fairway-view twin suites, regional Ibaraki beef chef’s dinners, and private Ishioka Station shuttle transfers from{' '}
+              <span className="font-semibold text-[#E4C27D] tabular-nums">
                 $400 USD (¥64,500 JPY)
               </span>{' '}
-              per guest per night.
+              per guest, per night.
             </p>
-            <div className="flex flex-wrap items-center gap-4">
+
+            <div className="flex flex-wrap items-center gap-4 mt-5">
               <button
                 type="button"
                 onClick={onConfigureClick}
-                className="inline-flex items-center gap-2 bg-[#142E22] hover:bg-[#1D3F2F] text-white text-sm font-medium px-5 py-2.5 rounded-md transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142E22]"
+                className="inline-flex items-center gap-2 bg-[#D4AD63] hover:bg-[#DFBC76] text-[#112219] text-sm font-semibold px-5 py-2.5 rounded-md transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AD63]"
               >
                 <span>Build Custom Itinerary</span>
-                <ArrowDownRight className="w-4 h-4 text-[#D4AD63]" />
+                <ArrowDownRight className="w-4 h-4 text-[#112219]" />
               </button>
               <button
                 type="button"
                 onClick={() => setActiveGalleryIndex(0)}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#142E22] hover:text-[#8E6520] underline underline-offset-4 decoration-[#C8BFA8] hover:decoration-[#8E6520] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-[#E4C27D] underline underline-offset-4 decoration-white/45 hover:decoration-[#E4C27D] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>View All {RESORT_PHOTOS.length} Resort Photos</span>
               </button>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Compact Asymmetric Bento Gallery */}
-        <div className="pt-8 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-          <button
-            type="button"
-            onClick={() => openPhoto(heroPrimary)}
-            className="lg:col-span-6 group relative overflow-hidden rounded-lg border border-[#DCD7CA] bg-[#142E22] text-left cursor-pointer min-h-[280px] sm:min-h-[360px] lg:min-h-[400px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142E22]"
-          >
-            <ResortImage
-              src={heroPrimary.src}
-              fallbackSrc={heroPrimary.fallbackSrc}
-              alt={heroPrimary.title}
-              title={heroPrimary.title}
-              className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-            <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-black/55 text-white p-2 rounded-md">
-              <Expand className="w-4 h-4" />
-            </div>
-            <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 text-white">
-              <p className="text-xs font-medium text-[#E4C27D] mb-1">
-                {heroPrimary.category} · Kasumigaura, Ibaraki
-              </p>
-              <h2 className="font-serif text-2xl sm:text-[26px] font-semibold leading-tight">
-                {heroPrimary.title}
-              </h2>
-              <p className="text-xs sm:text-sm text-white/85 mt-1.5 max-w-lg leading-relaxed">
-                {heroPrimary.caption}
-              </p>
-            </div>
-          </button>
-
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {bentoCards.map((photo) => (
-              <button
-                key={photo.id}
-                type="button"
-                onClick={() => openPhoto(photo)}
-                className="group relative overflow-hidden rounded-lg border border-[#DCD7CA] bg-[#142E22] text-left cursor-pointer min-h-[190px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142E22]"
-              >
-                <ResortImage
-                  src={photo.src}
-                  fallbackSrc={photo.fallbackSrc}
-                  alt={photo.title}
-                  title={photo.title}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-                  <p className="text-[11px] font-medium text-[#E4C27D]">{photo.category}</p>
-                  <p className="font-serif text-lg font-semibold leading-snug mt-0.5">
-                    {photo.title}
-                  </p>
-                </div>
-              </button>
-            ))}
-          </div>
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 py-8 lg:py-10">
+        {/* 4-Column Aspect-Locked Resort Gallery */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
+          {bentoCards.map((photo) => (
+            <button
+              key={photo.id}
+              type="button"
+              onClick={() => openPhoto(photo)}
+              className={`group relative overflow-hidden rounded-lg border border-[#DCD7CA] bg-[#142E22] text-left cursor-pointer w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142E22] ${
+                photo.aspectHint === 'wide' ? 'aspect-[16/10]' : 'aspect-[4/3]'
+              }`}
+            >
+              <ResortImage
+                src={photo.src}
+                fallbackSrc={photo.fallbackSrc}
+                alt={photo.title}
+                title={photo.title}
+                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+              <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-black/55 text-white p-1.5 rounded-md">
+                <Expand className="w-3.5 h-3.5" />
+              </div>
+              <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
+                <p className="text-[11px] font-medium text-[#E4C27D]">{photo.category}</p>
+                <p className="font-serif text-lg font-semibold leading-snug mt-0.5">
+                  {photo.title}
+                </p>
+              </div>
+            </button>
+          ))}
         </div>
 
         {/* 4 Qualitative Course & Resort Highlight Cards */}
         <div id="course-specs" className="mt-8 pt-6 border-t border-[#E3DFD3]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
             <div>
-              <p className="text-xs font-semibold text-[#8E6520]">
-                Club Standards &amp; Grounds Overview
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8E6520] mb-1">
+                Club Standards &amp; Grounds
               </p>
               <h2 className="font-serif text-2xl font-semibold text-[#12261C] mt-0.5">
-                Designed for Unhurried International Golf Retreats
+                18-Hole Championship Golf &amp; On-Course Stay
               </h2>
             </div>
             <p className="text-xs text-[#5E6962]">
@@ -237,7 +223,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({ onConfigureClick }) 
                   <h3 className="font-serif text-xl font-semibold text-[#12261C]">
                     {card.title}
                   </h3>
-                  <p className="text-xs leading-relaxed text-[#434F48] mt-2">
+                  <p className="text-sm leading-[1.65] text-[#434F48] mt-2.5 max-w-xl text-pretty">
                     {card.description}
                   </p>
                 </div>

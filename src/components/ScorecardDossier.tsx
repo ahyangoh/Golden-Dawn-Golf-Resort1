@@ -18,11 +18,11 @@ interface ScorecardDossierProps {
 }
 
 const NIGHTLY_ENTITLEMENTS = [
-  { id: 'dinner', num: '', label: 'Chef’s Seasonal Dinner', detail: 'Check-in / Evening Dining' },
-  { id: 'room', num: '', label: 'Fairway-View Room', detail: 'On-Course Overnight Stay' },
-  { id: 'breakfast', num: '③', label: 'Clubhouse Breakfast', detail: 'Next-Morning Dining' },
-  { id: 'golf', num: '④', label: '18-Hole Championship Round', detail: 'Morning Tee-Off + GPS Cart' },
-  { id: 'lunch', num: '⑤', label: 'Post-Round Clubhouse Lunch', detail: 'Afternoon Clubhouse Dining' },
+  { id: 'dinner', label: 'Chef’s Seasonal Dinner', detail: 'Check-in / Evening Dining' },
+  { id: 'room', label: 'Fairway-View Twin Suite', detail: 'On-Course Overnight Stay' },
+  { id: 'breakfast', label: 'Clubhouse Breakfast', detail: 'Next-Morning Dining' },
+  { id: 'golf', label: '18-Hole Championship Round', detail: 'Morning Tee-Off + GPS Cart' },
+  { id: 'lunch', label: 'Post-Round Clubhouse Lunch', detail: 'Afternoon Clubhouse Dining' },
 ];
 
 const ScorecardContent: React.FC<ScorecardDossierProps> = ({
@@ -77,7 +77,13 @@ const ScorecardContent: React.FC<ScorecardDossierProps> = ({
               <h3 className="font-serif text-xl font-semibold leading-tight text-white">
                 {RESORT_INFO.name}
               </h3>
-              <p className="text-[11px] text-white/70 mt-0.5">
+              <p className="text-[10px] tracking-[0.16em] text-[#D4AD63] uppercase font-medium mt-1 leading-snug">
+                <span className="block">{RESORT_INFO.romajiName}</span>
+                <span className="block tracking-normal text-[11px] font-normal text-[#E4C27D]/90 mt-0.5">
+                  {RESORT_INFO.japaneseName}
+                </span>
+              </p>
+              <p className="text-[11px] text-white/70 mt-1">
                 18-Hole Championship Course · Kasumigaura, Ibaraki
               </p>
             </div>
@@ -198,7 +204,7 @@ const ScorecardContent: React.FC<ScorecardDossierProps> = ({
             </span>
           </div>
           <p className="text-xs text-[#5E6962] leading-relaxed mb-3">
-            Each night booked per guest includes evening Kaiseki dinner, a Fairway-View Suite stay, next-morning breakfast, one 18-hole round with GPS Golf Cart, and post-round clubhouse lunch.
+            Each night booked per guest includes a Chef’s Seasonal Dinner, a Fairway-View Twin Suite stay, next-morning clubhouse breakfast, one 18-hole championship round with a GPS Golf Cart, and post-round clubhouse lunch.
           </p>
 
           <div className="border border-[#E5E0D4] rounded-md overflow-hidden">
@@ -206,16 +212,14 @@ const ScorecardContent: React.FC<ScorecardDossierProps> = ({
               <thead>
                 <tr className="bg-[#F7F6F2] border-b border-[#E5E0D4] text-[#5E6962]">
                   <th className="py-2 px-3 font-medium">Included Per Night / Guest</th>
-                  <th className="py-2 px-3 font-medium text-right">Total Qty</th>
+                  <th className="py-2 px-3 font-medium text-right">Total</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EFECE4]">
                 {NIGHTLY_ENTITLEMENTS.map((step) => (
                   <tr key={step.id} className="bg-white">
                     <td className="py-2 px-3">
-                      <span className="font-medium text-[#12261C]">
-                        {step.num ? `${step.num} ${step.label}` : step.label}
-                      </span>
+                      <span className="font-medium text-[#12261C]">{step.label}</span>
                       <span className="block text-[11px] text-[#66736B]">{step.detail}</span>
                     </td>
                     <td className="py-2 px-3 font-mono font-semibold text-[#12261C] text-right tabular-nums">
@@ -250,6 +254,14 @@ const ScorecardContent: React.FC<ScorecardDossierProps> = ({
                 </span>
               </li>
             ))}
+            {form.golfDays[0]?.playDate === form.checkInDate && (
+              <li className="flex items-center justify-between gap-2 text-[#5E6962] pt-1 border-t border-[#EFECE4]">
+                <span className="font-mono tabular-nums">
+                  Check-Out · {formatShortDate(form.checkOutDate)}
+                </span>
+                <span className="truncate">Breakfast &amp; Shuttle Drop-Off (No Golf)</span>
+              </li>
+            )}
           </ul>
           {form.golfScheduleNotes.trim() && (
             <p className="mt-2 text-[11px] text-[#5E6962] italic">

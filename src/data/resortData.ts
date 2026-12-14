@@ -11,11 +11,12 @@ export const JPY_PER_GUEST_NIGHT = 64500;
 
 export const RESORT_INFO = {
   name: 'Golden Dawn Golf Resort',
+  romajiName: 'AKATSUKIGAOKA GOLF RESORT',
   japaneseName: '暁ヶ丘ゴルフリゾート',
   operator: 'Nishiyama Tourism Co., Ltd.',
   address: '437-1 Kamisaya, Kasumigaura, Ibaraki 315-0065, Japan',
-  gps: '36.162606931620125, 140.21041351758336',
-  station: 'Ishioka Station (JR Joban Line Limited Express)',
+  gps: '36.162607, 140.210414',
+  station: 'Ishioka Station (JR Joban Line)',
 };
 
 export const COURSE_HIGHLIGHT_CARDS: CourseHighlightCard[] = [
@@ -25,31 +26,31 @@ export const COURSE_HIGHLIGHT_CARDS: CourseHighlightCard[] = [
     title: 'Course Character',
     subtitle: '18 Holes · Parkland & Lakeside Layout',
     description:
-      'Sculpted into the rolling hills of Kasumigaura with mature cedar-lined fairways, strategic bunkering, and signature lakeside approaches bathed in morning light.',
+      'Set across Kasumigaura’s rolling hills, the 18-hole parkland routing pairs red-pine fairways with strategic bunkers and lakeside approaches.',
   },
   {
     id: 'on-course-comfort',
     index: '02',
     title: 'On-Course Comfort',
-    subtitle: 'GPS Golf Carts · Locker Suites & Japanese Bath',
+    subtitle: 'GPS Carts · Private Lockers · Japanese Bath',
     description:
-      'Navigate every round in 4-seater GPS-equipped Golf Carts with optional caddie service, then unwind in spacious private locker suites and our traditional Japanese spa bath.',
+      'Play at your own pace in 4-seater GPS golf carts—with optional caddie service—then unwind in spacious locker suites and our Japanese bathhouse.',
   },
   {
     id: 'fairway-view-living',
     index: '03',
-    title: 'Fairway-View Living',
-    subtitle: 'Fairway-View Twin Suites · Fireside Lounge',
+    title: 'Fairway-View Suites',
+    subtitle: 'Twin Suites · Fireside Lounge',
     description:
-      'Step directly from contemporary Japanese-modern suites overlooking the greens into the stone-hearth Fireside Reading Lounge for evening whisky and scorecard recaps.',
+      'Stay in contemporary Japanese-modern twin suites overlooking the greens, and gather in the clubhouse’s stone-hearth lounge for evening whisky.',
   },
   {
     id: 'seasonal-gastronomy',
     index: '04',
-    title: 'Seasonal Gastronomy',
+    title: 'Regional Dining',
     subtitle: 'Chef’s Dinner · Clubhouse Breakfast & Lunch',
     description:
-      'Savor multi-course seasonal dinners featuring regional Ibaraki beef, alongside freshly prepared clubhouse breakfasts and post-round lunches.',
+      'Enjoy a multi-course seasonal dinner showcasing local Ibaraki beef, alongside freshly cooked clubhouse breakfasts and post-round lunches.',
   },
 ];
 
@@ -121,7 +122,7 @@ export const RESORT_PHOTOS: ResortPhoto[] = [
     id: 'pine-fairway',
     src: '/assets/optimized/Golden_Dawn_Golf_Resort_03_a3027847.webp',
     fallbackSrc: '/assets/aistudio/Golden_Dawn_Golf_Resort_03_a3027847.jpeg',
-    title: 'Cedar-Lined Championship Hole',
+    title: 'Red-Pine-Lined Championship Hole',
     category: '18-Hole Golf Course',
     caption: 'Strategic bunkering and manicured greens sculpted into natural hills.',
     aspectHint: 'wide',
@@ -295,7 +296,7 @@ export async function dispatchItineraryToWeb3Forms(
     quoted_usd: formatUsd(submission.quotedUsd),
     quoted_jpy: formatJpy(submission.quotedJpy),
     station_transfers:
-      'Arrival Pick-up & Final Drop-off at Ishioka Station (JR Joban Line Limited Express)',
+      'Arrival Pick-up & Final Drop-off at Ishioka Station (JR Joban Line)',
   };
 
   const response = await fetch('https://api.web3forms.com/submit', {
