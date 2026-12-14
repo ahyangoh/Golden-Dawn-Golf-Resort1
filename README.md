@@ -8,8 +8,8 @@ Welcome! This is the **Golden Dawn Golf Resort (Ibaraki, Japan)** Stay & Play Co
 
 If you just want to view and test the website without installing anything, open the live link below in your browser:
 
-- **Live Website:** `[Paste your Cloudflare Pages URL here]`
-- **Submitted Inquiries Spreadsheet:** `[Paste your Google Sheet link here]`
+- **Live Website:** https://golden-dawn-golf-resort.pages.dev/
+- **Submitted Inquiries Spreadsheet:** https://docs.google.com/spreadsheets/d/1pZL-yvCxF6zjCPqflzMtfR_Nsz_I1nFvLopwRvo7LCs/edit?usp=sharing
 
 ---
 
