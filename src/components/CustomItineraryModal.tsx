@@ -47,7 +47,7 @@ export const CustomItineraryModal: React.FC<CustomItineraryModalProps> = ({
       `Estimated Package Total: ${formatUsd(submission.quotedUsd)} (${formatJpy(
         submission.quotedJpy
       )})`,
-      `Note: Our concierge specialists will confirm tee times and suite allocation within 24 hours.`,
+      `Note: Our concierge specialists will confirm tee times and suite allocation within 1 business day.`,
     ].filter(Boolean);
     return lines.join('\n');
   };
@@ -196,11 +196,33 @@ export const CustomItineraryModal: React.FC<CustomItineraryModalProps> = ({
                   {submission.golfDatesSummary}
                 </span>
               </div>
-              <div className="flex justify-between gap-4">
-                <span className="text-[#434F48]">Rental Club Set-Up</span>
-                <span className="text-[#12261C] text-right max-w-xs">
-                  {submission.rentalBreakdownSummary}
-                </span>
+              <div className="flex justify-between items-start gap-4">
+                <span className="text-[#434F48] shrink-0">Rental Club Set-Up</span>
+                {submission.rentalRequired && submission.rentalSets.length > 0 ? (
+                  <div className="flex flex-wrap justify-end gap-1.5 max-w-sm">
+                    {Array.from(
+                      submission.rentalSets
+                        .reduce((acc, s) => {
+                          const hand = s.handedness === 'Right-handed' ? 'RH' : 'LH';
+                          const key = `${s.gender} · ${s.shaft} · ${hand}`;
+                          acc.set(key, (acc.get(key) || 0) + 1);
+                          return acc;
+                        }, new Map<string, number>())
+                        .entries()
+                    ).map(([spec, count]) => (
+                      <span
+                        key={spec}
+                        className="inline-flex items-center px-2 py-0.5 rounded bg-[#F7F6F2] border border-[#DCD7CA] text-[11px] text-[#12261C] font-medium"
+                      >
+                        {count}× {spec}
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <span className="text-[#12261C] text-right max-w-xs">
+                    {submission.rentalBreakdownSummary}
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -227,7 +249,7 @@ export const CustomItineraryModal: React.FC<CustomItineraryModalProps> = ({
             <div>
               <p className="text-xs font-semibold text-[#142E22]">Estimated Package Total</p>
               <p className="text-xs text-[#5E6962]">
-                Calculated at $400 USD / ¥64,500 JPY per guest per night
+                Calculated at $400 USD / ¥64,500 JPY per guest per night (excludes optional add-ons such as caddie fees or club rentals, confirmed in final quote)
               </p>
             </div>
             <div className="text-right">

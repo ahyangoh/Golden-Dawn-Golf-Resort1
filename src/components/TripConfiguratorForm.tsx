@@ -939,7 +939,7 @@ export const TripConfiguratorForm: React.FC<TripConfiguratorFormProps> = ({
                 03. Lead Traveller Details &amp; Special Requests
               </h2>
               <p className="text-sm text-[#546059] mt-1">
-                Submit your preferences directly to our Nishiyama Tourism concierge desk. Our team verifies tee times and suites within 24 hours.
+                Submit your preferences directly to our Nishiyama Tourism concierge desk. Our team verifies tee times and suites within 1 business day.
               </p>
             </div>
 
@@ -1105,7 +1105,7 @@ export const TripConfiguratorForm: React.FC<TripConfiguratorFormProps> = ({
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <p className="text-xs text-[#5E6962]">
-                  No charge now. Concierge confirms within 24 hours.
+                  No charge now. Concierge confirms within 1 business day.
                 </p>
                 <button
                   type="submit"
