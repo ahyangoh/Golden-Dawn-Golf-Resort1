@@ -34,9 +34,10 @@ export interface BookingFormState {
   specialRequests: string;
 }
 
-export interface SalesInquiryRecord {
+export interface CustomItinerarySubmission {
   refId: string;
-  createdAt: string;
+  submittedAt: string;
+  dispatchStatus: 'delivered' | 'preview';
   fullName: string;
   email: string;
   phone: string;
@@ -61,8 +62,17 @@ export interface SalesInquiryRecord {
 export interface ResortPhoto {
   id: string;
   src: string;
+  fallbackSrc: string;
   title: string;
   category: string;
   caption: string;
   aspectHint: 'wide' | 'standard';
+}
+
+export interface CourseHighlightCard {
+  id: string;
+  index: string;
+  title: string;
+  subtitle: string;
+  description: string;
 }

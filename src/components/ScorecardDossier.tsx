@@ -17,12 +17,12 @@ interface ScorecardDossierProps {
   onCurrencyChange: (currency: Currency) => void;
 }
 
-const CYCLE_STEPS = [
-  { num: '①', label: 'Dinner', detail: 'Seasonal Kaiseki & Wagyu' },
-  { num: '②', label: 'Hotel Stay', detail: 'On-Course Luxury Suite' },
-  { num: '③', label: 'Breakfast', detail: 'Clubhouse Morning Dining' },
-  { num: '④', label: '18-Hole Golf Play', detail: 'Championship Course & Cart' },
-  { num: '⑤', label: 'Lunch', detail: 'Post-Round Clubhouse Meal' },
+const NIGHTLY_ENTITLEMENTS = [
+  { id: 'dinner', num: '', label: 'Chef’s Seasonal Dinner', detail: 'Check-in / Evening Dining' },
+  { id: 'room', num: '', label: 'Fairway-View Room', detail: 'On-Course Overnight Stay' },
+  { id: 'breakfast', num: '③', label: 'Clubhouse Breakfast', detail: 'Next-Morning Dining' },
+  { id: 'golf', num: '④', label: '18-Hole Championship Round', detail: 'Morning Tee-Off + GPS Cart' },
+  { id: 'lunch', num: '⑤', label: 'Post-Round Clubhouse Lunch', detail: 'Afternoon Clubhouse Dining' },
 ];
 
 const ScorecardContent: React.FC<ScorecardDossierProps> = ({
@@ -49,7 +49,6 @@ const ScorecardContent: React.FC<ScorecardDossierProps> = ({
       <div className="bg-[#142E22] text-white px-5 py-4 border-b border-[#0E2219]">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            {/* Bespoke Club Crest SVG */}
             <svg
               className="w-8 h-8 text-[#D4AD63] shrink-0"
               viewBox="0 0 36 36"
@@ -73,11 +72,14 @@ const ScorecardContent: React.FC<ScorecardDossierProps> = ({
             </svg>
             <div>
               <p className="text-[11px] font-medium text-[#D4AD63] tracking-wide">
-                Stay &amp; Play Scorecard · Trip Dossier
+                Custom Itinerary Summary · Stay &amp; Play Scorecard
               </p>
               <h3 className="font-serif text-xl font-semibold leading-tight text-white">
                 {RESORT_INFO.name}
               </h3>
+              <p className="text-[11px] text-white/70 mt-0.5">
+                18-Hole Championship Course · Kasumigaura, Ibaraki
+              </p>
             </div>
           </div>
 
@@ -162,79 +164,59 @@ const ScorecardContent: React.FC<ScorecardDossierProps> = ({
         {/* Included Once Per Stay */}
         <div className="pb-4 border-b border-[#EAE6DC]">
           <div className="flex items-center justify-between mb-2">
-            <p className="text-xs font-semibold text-[#142E22]">Included Once Per Stay</p>
+            <p className="text-xs font-semibold text-[#142E22]">
+              Complimentary Station Transfers (Once Per Stay)
+            </p>
             <span className="font-mono text-xs text-[#5E6962] tabular-nums">1 Round-Trip</span>
           </div>
           <div className="bg-[#F7F6F2] border border-[#E5E0D4] rounded-md p-3 space-y-1.5 text-xs text-[#2C3A32]">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 font-medium">
                 <TrainFront className="w-3.5 h-3.5 text-[#8E6520] shrink-0" />
-                Arrival Pick-up from Ishioka Station
+                Arrival Pick-up · Ishioka Station (JR Joban Line)
               </span>
               <span className="font-mono text-[#5E6962]">Included</span>
             </div>
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 font-medium">
                 <TrainFront className="w-3.5 h-3.5 text-[#8E6520] shrink-0" />
-                Final Drop-off at Ishioka Station
+                Final Drop-off · Ishioka Station (JR Joban Line)
               </span>
               <span className="font-mono text-[#5E6962]">Included</span>
             </div>
           </div>
         </div>
 
-        {/* Repeating Stay & Play Cycle */}
+        {/* Clear Nightly Entitlements */}
         <div className="pb-4 border-b border-[#EAE6DC]">
           <div className="flex items-baseline justify-between gap-2 mb-1.5">
             <p className="text-xs font-semibold text-[#142E22]">
-              Repeating Stay &amp; Play Scorecard Cycle
+              Nightly Stay &amp; Play Entitlements
             </p>
             <span className="font-mono text-xs text-[#8E6520] font-medium tabular-nums">
-              {unitMultiplier}× Cycle Total
+              {unitMultiplier} Guest-{unitMultiplier === 1 ? 'Night' : 'Nights'}
             </span>
           </div>
-          <p className="text-xs text-[#5E6962] mb-3">
-            Steps ①–⑤ repeat for each night and guest booked ({form.guests} × {form.nights} ={' '}
-            <span className="font-mono font-medium text-[#12261C] tabular-nums">
-              {unitMultiplier}
-            </span>{' '}
-            each).
+          <p className="text-xs text-[#5E6962] leading-relaxed mb-3">
+            Each night booked per guest includes evening Kaiseki dinner, a Fairway-View Suite stay, next-morning breakfast, one 18-hole round with GPS Golf Cart, and post-round clubhouse lunch.
           </p>
 
-          {/* Compact Horizontal Cycle Ribbon */}
-          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] font-medium text-[#142E22] bg-[#F7F6F2] border border-[#E5E0D4] rounded-md px-3 py-2 mb-3">
-            <span>① Dinner</span>
-            <span className="text-[#9E9788]" aria-hidden="true">→</span>
-            <span>② Hotel Stay</span>
-            <span className="text-[#9E9788]" aria-hidden="true">→</span>
-            <span>③ Breakfast</span>
-            <span className="text-[#9E9788]" aria-hidden="true">→</span>
-            <span>④ 18-Hole Golf</span>
-            <span className="text-[#9E9788]" aria-hidden="true">→</span>
-            <span>⑤ Lunch</span>
-          </div>
-
-          {/* Scorecard Line-Item Ledger Table */}
           <div className="border border-[#E5E0D4] rounded-md overflow-hidden">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-[#F7F6F2] border-b border-[#E5E0D4] text-[#5E6962]">
-                  <th className="py-2 px-3 font-medium">Cycle Item</th>
-                  <th className="py-2 px-3 font-medium">Formula</th>
-                  <th className="py-2 px-3 font-medium text-right">Qty</th>
+                  <th className="py-2 px-3 font-medium">Included Per Night / Guest</th>
+                  <th className="py-2 px-3 font-medium text-right">Total Qty</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EFECE4]">
-                {CYCLE_STEPS.map((step) => (
-                  <tr key={step.num} className="bg-white">
+                {NIGHTLY_ENTITLEMENTS.map((step) => (
+                  <tr key={step.id} className="bg-white">
                     <td className="py-2 px-3">
                       <span className="font-medium text-[#12261C]">
-                        {step.num} {step.label}
+                        {step.num ? `${step.num} ${step.label}` : step.label}
                       </span>
                       <span className="block text-[11px] text-[#66736B]">{step.detail}</span>
-                    </td>
-                    <td className="py-2 px-3 font-mono text-[11px] text-[#5E6962] tabular-nums">
-                      {form.guests}G × {form.nights}N
                     </td>
                     <td className="py-2 px-3 font-mono font-semibold text-[#12261C] text-right tabular-nums">
                       {unitMultiplier}
@@ -249,7 +231,7 @@ const ScorecardContent: React.FC<ScorecardDossierProps> = ({
         {/* Tee-Time / Golf Dates Schedule */}
         <div className="pb-4 border-b border-[#EAE6DC]">
           <div className="flex items-center justify-between mb-2">
-            <p className="text-xs font-semibold text-[#142E22]">Scheduled Golf Rounds</p>
+            <p className="text-xs font-semibold text-[#142E22]">Scheduled Tee-Off Rounds</p>
             <span className="font-mono text-xs text-[#12261C] font-semibold tabular-nums">
               {unitMultiplier} {unitMultiplier === 1 ? 'Round' : 'Rounds'} (18-Hole)
             </span>
@@ -261,10 +243,10 @@ const ScorecardContent: React.FC<ScorecardDossierProps> = ({
                 className="flex items-center justify-between gap-2 text-[#2C3A32]"
               >
                 <span className="font-mono tabular-nums">
-                  Day {day.dayIndex} · {formatShortDate(day.playDate)}
+                  Round {day.dayIndex} · {formatShortDate(day.playDate)}
                 </span>
                 <span className="text-[#5E6962] truncate">
-                  {form.guests} {form.guests === 1 ? 'round' : 'rounds'} · {day.teeTimePreference}
+                  {form.guests} {form.guests === 1 ? 'player' : 'players'} · {day.teeTimePreference}
                 </span>
               </li>
             ))}
@@ -303,11 +285,11 @@ const ScorecardContent: React.FC<ScorecardDossierProps> = ({
           )}
         </div>
 
-        {/* Accompanying Guests (if > 1 and any filled) */}
+        {/* Accompanying Guests */}
         {form.guests > 1 && (
           <div>
             <p className="text-xs font-semibold text-[#142E22] mb-1">
-              Group Roster ({form.guests} Guests)
+              Group Roster ({form.guests} Golfers)
             </p>
             <p className="text-xs text-[#5E6962] leading-relaxed">
               {form.fullName.trim() || 'Lead Traveller'}
@@ -335,17 +317,20 @@ export const ScorecardDossier: React.FC<ScorecardDossierProps> = (props) => {
 
   return (
     <>
-      {/* Desktop Sticky Scorecard */}
-      <aside className="hidden lg:block lg:sticky lg:top-6" aria-label="Live Trip Dossier Scorecard">
+      <aside
+        className="hidden lg:block lg:sticky lg:top-20"
+        aria-label="Live Custom Itinerary Scorecard"
+      >
         <ScorecardContent {...props} />
       </aside>
 
-      {/* Mobile Compact Bottom Bar (<= 15% mobile viewport height) */}
+      {/* Mobile Compact Bottom Bar */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#142E22] text-white border-t border-white/15 px-4 py-2.5 shadow-lg">
         <div className="max-w-xl mx-auto flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-[11px] text-[#D4AD63] font-mono tabular-nums truncate">
-              {form.guests}G × {form.nights}N · {unitMultiplier} {unitMultiplier === 1 ? 'Round' : 'Rounds'}
+              {form.guests}G × {form.nights}N · {unitMultiplier}{' '}
+              {unitMultiplier === 1 ? 'Round' : 'Rounds'}
             </p>
             <p className="font-mono text-base font-semibold text-white tabular-nums">
               {primaryTotal}
@@ -364,7 +349,7 @@ export const ScorecardDossier: React.FC<ScorecardDossierProps> = (props) => {
               onClick={() => setMobileOpen(true)}
               className="inline-flex items-center gap-1.5 bg-[#D4AD63] text-[#112219] text-xs font-semibold px-3.5 py-2 rounded cursor-pointer whitespace-nowrap"
             >
-              <span>Scorecard</span>
+              <span>Itinerary</span>
               <ChevronUp className="w-3.5 h-3.5" />
             </button>
           </div>

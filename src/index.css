@@ -32,11 +32,11 @@
   body * {
     visibility: hidden;
   }
-  #printable-receipt,
-  #printable-receipt * {
+  #printable-itinerary,
+  #printable-itinerary * {
     visibility: visible;
   }
-  #printable-receipt {
+  #printable-itinerary {
     position: absolute;
     left: 0;
     top: 0;
