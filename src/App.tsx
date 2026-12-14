@@ -6,7 +6,7 @@ import { ScorecardDossier } from './components/ScorecardDossier';
 import { TripConfiguratorForm } from './components/TripConfiguratorForm';
 import {
   buildSuggestedGolfDays,
-  dispatchItineraryToWeb3Forms,
+  dispatchItineraryToGoogleSheets,
   formatShortDate,
   generateReferenceCode,
   getDefaultDates,
@@ -84,7 +84,7 @@ export default function App() {
     };
 
     try {
-      const dispatchStatus = await dispatchItineraryToWeb3Forms(baseSubmission);
+      const dispatchStatus = await dispatchItineraryToGoogleSheets(baseSubmission);
       setActiveSubmission({
         ...baseSubmission,
         dispatchStatus,

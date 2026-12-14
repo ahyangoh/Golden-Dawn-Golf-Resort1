@@ -241,9 +241,12 @@ export function formatJpy(amount: number): string {
 
 export function summarizeRentalSets(rentalRequired: boolean, sets: RentalClubSet[]): string {
   if (!rentalRequired || sets.length === 0) return 'None (Personal Bag / Takkyubin Courier)';
-  const details = sets.map(
-    (s, idx) => `Set ${idx + 1}: ${s.gender} / ${s.shaft} / ${s.handedness}`
-  );
+  const counts = new Map<string, number>();
+  for (const s of sets) {
+    const key = `${s.gender} / ${s.shaft} / ${s.handedness}`;
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  const details = Array.from(counts.entries()).map(([spec, count]) => `${count}× ${spec}`);
   return `${sets.length} Set${sets.length > 1 ? 's' : ''} (${details.join('; ')})`;
 }
 
@@ -261,49 +264,61 @@ export function generateReferenceCode(): string {
   return `GD-REF-${randomSuffix}`;
 }
 
-export async function dispatchItineraryToWeb3Forms(
+export async function dispatchItineraryToGoogleSheets(
   submission: Omit<CustomItinerarySubmission, 'dispatchStatus'>
 ): Promise<'delivered' | 'preview'> {
-  const accessKey = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim();
-  if (!accessKey) {
+  const webhookUrl = (import.meta.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL || '').trim();
+  if (!webhookUrl) {
     return 'preview';
   }
 
   const teeScheduleText = submission.golfDays
-    .map((d) => `Day ${d.dayIndex} (${d.playDate}): ${d.teeTimePreference}`)
+    .map((d) => {
+      const shortDate = d.playDate.slice(5);
+      const compactTime = d.teeTimePreference
+        .replace(/\s*\([^)]*\)/g, '')
+        .replace(/\s*\/\s*Best Available/i, '')
+        .trim();
+      return `${shortDate} ${compactTime}`;
+    })
     .join(' | ');
 
+  const compactRentalClubs = submission.rentalBreakdownSummary
+    .replace(/Right-handed/g, 'RH')
+    .replace(/Left-handed/g, 'LH')
+    .replace(/\s*\/\s*/g, ' ');
+
+  const escapeSheetFormula = (value: string) =>
+    /^[=+\-@]/.test(value) ? `'${value}` : value;
+
   const payload = {
-    access_key: accessKey,
-    subject: `[Golden Dawn Inquiry] ${submission.refId} - ${submission.fullName}`,
-    from_name: 'Golden Dawn Golf Resort Concierge',
-    replyto: submission.email,
-    reference_code: submission.refId,
-    lead_traveller: submission.fullName,
-    email: submission.email,
-    phone: submission.phone,
+    refId: submission.refId,
+    submittedAt: submission.submittedAt,
+    fullName: escapeSheetFormula(submission.fullName),
+    email: escapeSheetFormula(submission.email),
+    phone: escapeSheetFormula(submission.phone),
     country: submission.country,
-    check_in_date: submission.checkInDate,
-    check_out_date: submission.checkOutDate,
+    checkInDate: submission.checkInDate,
+    checkOutDate: submission.checkOutDate,
     nights: submission.nights,
     guests: submission.guests,
-    accompanying_guests: submission.accompanyingGuests.join(', ') || 'None specified',
-    total_rounds: submission.totalRounds,
-    golf_schedule: teeScheduleText,
-    golf_notes: submission.golfScheduleNotes || 'None',
-    rental_clubs: submission.rentalBreakdownSummary,
-    special_requests: submission.specialRequests || 'None',
-    quoted_usd: formatUsd(submission.quotedUsd),
-    quoted_jpy: formatJpy(submission.quotedJpy),
-    station_transfers:
-      'Arrival Pick-up & Final Drop-off at Ishioka Station (JR Joban Line)',
+    accompanyingGuests: escapeSheetFormula(
+      submission.accompanyingGuests.join(', ') || 'None specified'
+    ),
+    totalRounds: submission.totalRounds,
+    golfSchedule: teeScheduleText,
+    golfNotes: escapeSheetFormula(submission.golfScheduleNotes || 'None'),
+    rentalClubs: compactRentalClubs,
+    specialRequests: escapeSheetFormula(submission.specialRequests || 'None'),
+    quotedUsd: formatUsd(submission.quotedUsd),
+    quotedJpy: formatJpy(submission.quotedJpy),
   };
 
-  const response = await fetch('https://api.web3forms.com/submit', {
+  // Use text/plain to avoid a CORS preflight OPTIONS request on Google Apps Script.
+  const response = await fetch(webhookUrl, {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
+      'Content-Type': 'text/plain;charset=utf-8',
     },
     body: JSON.stringify(payload),
   });
@@ -313,7 +328,7 @@ export async function dispatchItineraryToWeb3Forms(
   }
 
   const data = (await response.json()) as { success?: boolean; message?: string };
-  if (!data.success) {
+  if (data.success === false) {
     throw new Error(data.message || 'Concierge inquiry submission failed.');
   }
 

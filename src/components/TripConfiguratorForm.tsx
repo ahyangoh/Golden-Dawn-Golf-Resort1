@@ -574,6 +574,10 @@ export const TripConfiguratorForm: React.FC<TripConfiguratorFormProps> = ({
                 </div>
               )}
 
+              <p className="text-[11px] text-[#5E6962] mb-2.5">
+                Select your preferred tee-off window for each round (18-hole round takes approx. 4.5 hrs).
+              </p>
+
               <div className="space-y-2.5">
                 {form.golfDays.map((day) => (
                   <div
